@@ -16,12 +16,12 @@
   EFDIExample
 
 # Функціонал
-  -Authentication and Authorization
-    -User registration
-    -User login
-    -JWT authentication
-    -Role and policy authorization
-    -protected API endpoints
+  Authentication and Authorization
+    User registration
+    User login
+    JWT authentication
+    Role and policy authorization
+    protected API endpoints
 
 # Movie Control
   Отримання published movies
@@ -47,28 +47,29 @@
 
 ## API Endpoints
 # Subscriptions
-  -GET /api/Subscription/plans Отримання доступні підписки
-  -GET /api/Subscription/mySubscription Отримання інформацію о своєї підписки
-  -POST /api/Subscription/subscribe Отримати підписки або оновити її 
+  GET /api/Subscription/plans Отримання доступні підписки
+  GET /api/Subscription/mySubscription Отримання інформацію о своєї підписки
+  POST /api/Subscription/subscribe Отримати підписки або оновити її 
 
 # Movies
--GET /api/Movie Отримати PUBLISHED movies
--GET /api/Movie/available Отримати movies які доступні юзеру по його рівень доступу
--GET /api/Movie/watch/{id} Отримання URL-movie після підтвердження доступу
--POST /api/Movie/addMovie Додати Movie
--PUT /api/Movie/updateMovie Оновити Movie
--DELETE /api/Movie/deleteMovie Видалити Movie
--PATCH /api/Movie/publishMovie Publish or Unpublish movie
+GET /api/Movie Отримати PUBLISHED movies
+
+GET /api/Movie/available Отримати movies які доступні юзеру по його рівень доступу
+GET /api/Movie/watch/{id} Отримання URL-movie після підтвердження доступу
+POST /api/Movie/addMovie Додати Movie
+PUT /api/Movie/updateMovie Оновити Movie
+DELETE /api/Movie/deleteMovie Видалити Movie
+PATCH /api/Movie/publishMovie Publish or Unpublish movie
 
 ##Test
 #Avaliable users:
--Admin:
--Username: "admin"
--Password: "Admin123!"
+Admin:
+Username: "admin"
+Password: "Admin123!"
 
--Manager:
--Username: "manager"
--Password: "Manager123!"
+Manager:
+Username: "manager"
+Password: "Manager123!"
 
 Спочатку авторізуємось за адміна, додаємо фільми з різними рівнями доступу (0,1,2)
 Далі ми можемо зарегиструвати юзера наприклад:
