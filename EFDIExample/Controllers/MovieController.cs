@@ -30,7 +30,7 @@ namespace EFDIExample.Controllers
         [Authorize(Policy = "ManageCatalog")]
         public async Task<ActionResult<List<MovieResponce>>> GetAllMovies()
         {
-            Log.Debug($"Called GetAllMovies()\nUser:{User.FindFirst("sub")?.Value}");
+            Log.Debug($"Called GetAllMovies()");
             var movies = await _movieService.GetAllMoviesAsync();
             return Ok(_mapper.Map<List<MovieResponce>>(movies));
         }
@@ -38,22 +38,22 @@ namespace EFDIExample.Controllers
         [Authorize(Policy = "UserPolicy")]
         public async Task<ActionResult<MovieCommentResponce>> PostCommentOnMovie([FromBody] MovieCommentRequest data)
         {
-            Log.Debug($"Called PostCommentOnMovie()\nUser:{User.FindFirst("sub")?.Value}");
+            Log.Debug($"Called PostCommentOnMovie()");
             var validationResult = movieCommentValidator.Validate(data);
             if (!validationResult.IsValid)
             {
-                Log.Warning($"BadRequest PostCommentOnMovie()\nUser:{User.FindFirst("sub")?.Value}\nErrors:{validationResult.Errors.ToString()}");
+                Log.Warning($"BadRequest PostCommentOnMovie()");
                 return BadRequest(validationResult.Errors);
             }
             var movieCommentDto = _mapper.Map<MovieCommentDto>(data);
             var statusCode = await _commentService.CreateAsync(movieCommentDto);
             if (statusCode == 201)
             {
-                Log.Debug($"Succeed PostCommentOnMovie()\nUser:{User.FindFirst("sub")?.Value}");
+                Log.Debug($"Succeed PostCommentOnMovie()");
                 return Ok(_mapper.Map<MovieCommentResponce>(movieCommentDto));
             } else
             {
-                Log.Warning($"BadRequest PostCommentOnMovie()\nUser:{User.FindFirst("sub")?.Value}");
+                Log.Warning($"BadRequest PostCommentOnMovie()");
                 return BadRequest(statusCode);
             }
         }
