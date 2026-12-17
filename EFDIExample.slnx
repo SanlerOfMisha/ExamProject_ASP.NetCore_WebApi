@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="BLL/BLL.csproj" Id="337a80f1-bfda-4e90-af8c-fa392b89978b" />
+  <Project Path="DLL/DLL.csproj" Id="d4cb04eb-c426-465c-a1d8-a9e74da8c291" />
+  <Project Path="Domain/Domain.csproj" Id="81b5f3de-dea1-4003-bbc5-4f91f2865a38" />
+  <Project Path="EFDIExample/EFDIExample.csproj" />
+</Solution>
