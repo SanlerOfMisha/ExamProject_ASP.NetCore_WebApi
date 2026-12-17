@@ -48,7 +48,7 @@
 ## API Endpoints
 # Subscriptions
   -GET /api/Subscription/plans Отримання доступні підписки
-  -ET /api/Subscription/mySubscription Отримання інформацію о своєї підписки
+  -GET /api/Subscription/mySubscription Отримання інформацію о своєї підписки
   -POST /api/Subscription/subscribe Отримати підписки або оновити її 
 
 # Movies
